@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แจ้งซ่อมเครื่องใช้ไฟฟ้า</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>🔧 แจ้งซ่อมช่างสุพจน์ </h1>
+
+<label>เบอร์โทรของคุณ</label>
+<input type="text" id="phoneFilter" placeholder="กรอกเบอร์โทรเพื่อดูรายการของคุณ">
+<button type="button" id="loadBtn">ดูรายการของฉัน</button>
+
+<div style="text-align:right;margin-bottom:10px;">
+  <a href="login.php"><button>เข้าหลังบ้าน Admin</button></a>
+</div>
+
+<form id="repairForm" enctype="multipart/form-data">
+<label>ชื่อ</label><input type="text" name="customer_name" required>
+<label>เบอร์โทร</label><input type="text" name="phone" required>
+<label>อุปกรณ์</label><input type="text" name="device" required>
+<label>ปัญหา</label><textarea name="problem" required></textarea>
+<label>รูปอุปกรณ์ (ถ้ามี)</label><input type="file" name="image" accept="image/*">
+<label>วันที่สะดวก</label><input type="date" name="requested_date" required>
+<label>เวลา</label><input type="time" name="requested_time" required>
+<label>วิธีส่งซ่อม</label><select name="delivery_method" required>
+  <option value="นำมาที่ร้าน">นำมาที่ร้าน</option>
+  <option value="ให้ช่างไปรับ">ให้ช่างไปรับ</option>
+</select>
+<button type="submit">ส่งแจ้งซ่อม</button>
+</form>
+
+<h2>📄 รายการแจ้งซ่อมของคุณ</h2>
+<table id="repairList">
+<thead>
+<tr><th>ID</th><th>อุปกรณ์</th><th>ปัญหา/รูป</th><th>วันที่</th><th>เวลา</th><th>วิธีส่ง</th><th>ราคาเสนอ</th><th>อนุมัติ</th><th>สถานะ</th><th>ปุ่มอนุมัติ</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
